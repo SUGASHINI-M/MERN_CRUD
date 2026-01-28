@@ -3,7 +3,6 @@ require("dotenv").config();
 const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
-const { Message } = require("@mui/icons-material");
 
 const app = express();
 app.use(cors());
@@ -25,7 +24,7 @@ app.get("/", async (req, res) => {
     res.json(people);
 });
 //add new people
-app.post("/",async(req,res)=>{
+app.post("/", async (req, res) => {
     const newPerson = await Person.create(req.body);
     res.json(newPerson);
 });
